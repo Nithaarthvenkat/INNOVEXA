@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>INNOVEXA</title>
+
+  <!-- Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #050509;
+      color: #f9fafb;
+      overflow-x: hidden;
+    }
+
+    /* ===== LIQUID RED BACKGROUND ===== */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at var(--x1, 15%) var(--y1, 10%), rgba(248, 113, 113, 0.95), transparent 55%),
+        radial-gradient(circle at var(--x2, 85%) var(--y2, 85%), rgba(220, 38, 38, 0.95), transparent 55%),
+        radial-gradient(circle at var(--x3, 10%) var(--y3, 90%), rgba(127, 29, 29, 0.9), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(248, 113, 113, 0.6), transparent 60%),
+        #050509;
+      filter: blur(18px);
+      transform: scale(1.2);
+      animation: liquidFlow 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes liquidFlow {
+      0% {
+        filter: blur(16px);
+        transform: scale(1.15) translate3d(0, 0, 0);
+      }
+      50% {
+        filter: blur(22px);
+        transform: scale(1.22) translate3d(10px, -8px, 0);
+      }
+      100% {
+        filter: blur(18px);
+        transform: scale(1.18) translate3d(-12px, 10px, 0);
+      }
+    }
+
+    /* ===== PAGE LAYOUT ===== */
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 16px 80px;
+    }
+
+    .title {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+
+      /* shiny black */
+      color: #000000;
+      text-shadow:
+        0 0 12px rgba(0,0,0,0.5),
+        0 0 25px rgba(0,0,0,0.4),
+        0 0 40px rgba(0,0,0,0.3);
+      background: linear-gradient(
+        to bottom,
+        #000 0%,
+        #1a1a1a 40%,
+        #000 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      animation: glossy 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes glossy {
+      0% { filter: brightness(0.9); }
+      100% { filter: brightness(1.15); }
+    }
+
+    .title-underline {
+      margin: 0.6rem auto 0;
+      width: 160px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      box-shadow:
+        0 0 18px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .scroll-hint {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #fca5a5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.85;
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(to bottom, transparent, #fca5a5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-arrow::after {
+      content: "";
+      position: absolute;
+      top: -20px;
+      left: -3px;
+      width: 7px;
+      height: 20px;
+      border-radius: 999px;
+      background: #fecaca;
+      animation: scrollDown 1.5s infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(34px); opacity: 0; }
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: 80px 16px;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(10, 10, 15, 0.85);
+      border-radius: 18px;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      padding: 32px 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fecaca;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #f97373;
+      margin-bottom: 4px;
+    }
+
+    .section-body {
+      color: #e5e7eb;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .section-body strong {
+      color: #fecaca;
+      font-weight: 600;
+    }
+
+    .section-list {
+      margin-top: 12px;
+      padding-left: 18px;
+    }
+
+    .section-list li {
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    .section-list li::marker {
+      color: #f97373;
+    }
+
+    .section-footer {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #fca5a5;
+    }
+
+    @media (max-width: 600px) {
+      .title {
+        letter-spacing: 0.2em;
+      }
+      .section-inner {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="liquid-bg"></div>
+
+  <!-- Content -->
+  <div class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="title">INNOVEXA</div>
+      <div class="title-underline"></div>
+
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- WHAT IS INNOVEXA -->
+    <section class="section" id="what">
+      <div class="section-inner">
+        <div class="section-sub">About</div>
+        <h2 class="section-title">What is Innovexa?</h2>
+        <p class="section-body">
+          <strong>Innovexa</strong> is a concept hub for ideas that refuse to stay on paper.
+          It’s the space where raw thoughts are shaped into prototypes, experiments, and
+          real solutions. Think of it as a lightweight launchpad for projects, demos, and
+          hackathon builds – a place where you can quickly show
+          <strong>what you’re building</strong> and <strong>why it matters</strong>.
+        </p>
+        <ul class="section-list">
+          <li>A minimal identity page for your product / team.</li>
+          <li>A starting point to plug in future features or live demos.</li>
+          <li>A clean, focused way to present your hackathon project.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WHY WAS IT BUILT -->
+    <section class="section" id="why">
+      <div class="section-inner">
+        <div class="section-sub">Purpose</div>
+        <h2 class="section-title">Why was Innovexa built?</h2>
+        <p class="section-body">
+          Innovexa was built to solve a simple problem:
+          <strong>great ideas often die in Notion docs, slides, and random folders.</strong>
+          We wanted a single, sharp landing space where:
+        </p>
+        <ul class="section-list">
+          <li>You can quickly explain your idea in a few clear lines.</li>
+          <li>Judges, mentors, or teammates get your vision in seconds.</li>
+          <li>You can later attach prototypes, demos, and integrations on top of it.</li>
+        </ul>
+        <p class="section-body section-footer">
+          In short, Innovexa exists so your idea doesn’t just sound good in a pitch –
+          it also <strong>looks real</strong> when someone searches for it.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHO BUILT IT -->
+    <section class="section" id="who">
+      <div class="section-inner">
+        <div class="section-sub">Team</div>
+        <h2 class="section-title">Who built Innovexa?</h2>
+        <p class="section-body">
+          Innovexa is built by a small team of developers and designers who enjoy turning
+          rough concepts into something polished enough to demo.
+          You can replace this text with your actual team details – for example:
+        </p>
+        <ul class="section-list">
+          <li><strong>Your Name</strong> – Product / Tech / Vision.</li>
+          <li><strong>Teammate 1</strong> – Backend / Integrations.</li>
+          <li><strong>Teammate 2</strong> – UI/UX / Visual design.</li>
+        </ul>
+        <p class="section-body section-footer">
+          Edit this section to match your hackathon team – names, roles, and what each
+          person contributed.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cursor-controlled liquid movement -->
+  <script>
+    const root = document.documentElement;
+
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+
+      root.style.setProperty("--x1", `${x * 0.7 + 5}%`);
+      root.style.setProperty("--y1", `${y * 0.4 + 5}%`);
+
+      root.style.setProperty("--x2", `${80 - x * 0.4}%`);
+      root.style.setProperty("--y2", `${80 - y * 0.4}%`);
+
+      root.style.setProperty("--x3", `${10 + x * 0.2}%`);
+      root.style.setProperty("--y3", `${90 - y * 0.3}%`);
+    });
+  </script>
+</body>
+</html>
